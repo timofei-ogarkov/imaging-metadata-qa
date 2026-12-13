@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-700001",
+  "patientRef" : "P-0101",
+  "modality" : "CT",
+  "studyDate" : "2018-11-05",
+  "sliceCount" : 120,
+  "pixelSpacingMm" : 2.5,
+  "operatorId" : "OP-210",
+  "checksum" : "9c4e7a12"
+}
