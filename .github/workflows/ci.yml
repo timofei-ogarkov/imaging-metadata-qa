@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build and run all tests (JUnit + Cucumber)
+        run: ./mvnw -B --no-transfer-progress verify
+
+      - name: CLI acceptance check on the sample set
+        run: |
+          set +e
+          java -jar target/imq.jar validate samples/ --report target/imq-report.json | tee target/cli-output.txt
+          code=${PIPESTATUS[0]}
+          set -e
+          test "$code" -eq 1 || { echo "expected exit code 1, got $code"; exit 1; }
+          grep -q "Summary: total=9 passed=1 failed=8" target/cli-output.txt
+          test "$(grep -c '^      REQ-' target/cli-output.txt)" -eq 8
+
+      - name: Upload Cucumber report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report
+          path: target/cucumber-report/
+          if-no-files-found: warn
+
+      - name: Upload JUnit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore
