@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-515241",
+  "patientRef" : "PT-3633",
+  "modality" : "XR",
+  "studyDate" : "2020-04-09",
+  "sliceCount" : 697,
+  "pixelSpacingMm" : 0.90,
+  "operatorId" : "OP-756",
+  "checksum" : "35b353dd"
+}

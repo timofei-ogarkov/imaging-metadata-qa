@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-626003",
+  "patientRef" : "P-5897",
+  "modality" : "XR",
+  "studyDate" : "2023-11-20",
+  "sliceCount" : 946,
+  "pixelSpacingMm" : 0.05,
+  "operatorId" : "OP-794",
+  "checksum" : "d20bc0bc"
+}

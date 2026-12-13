@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-93226",
+  "patientRef" : "P-4476",
+  "modality" : "PET",
+  "studyDate" : "2012-07-29",
+  "sliceCount" : 716,
+  "pixelSpacingMm" : 0.81,
+  "operatorId" : "OP-209",
+  "checksum" : "eb5910f1"
+}

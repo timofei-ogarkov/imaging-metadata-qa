@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-291085",
+  "patientRef" : "P-8217",
+  "modality" : "US",
+  "studyDate" : "2020-02-24",
+  "sliceCount" : 242,
+  "pixelSpacingMm" : 0.78,
+  "operatorId" : "OP-164",
+  "checksum" : "c053e997"
+}

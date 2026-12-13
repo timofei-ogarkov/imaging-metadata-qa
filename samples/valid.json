@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-431130",
+  "patientRef" : "P-2763",
+  "modality" : "PET",
+  "studyDate" : "2020-09-23",
+  "sliceCount" : 287,
+  "pixelSpacingMm" : 0.56,
+  "operatorId" : "OP-505",
+  "checksum" : "b52c856d"
+}

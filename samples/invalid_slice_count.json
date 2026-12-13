@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-524440",
+  "patientRef" : "P-5558",
+  "modality" : "CT",
+  "studyDate" : "2016-08-31",
+  "sliceCount" : 5001,
+  "pixelSpacingMm" : 0.68,
+  "operatorId" : "OP-059",
+  "checksum" : "b6a1caca"
+}

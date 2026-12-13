@@ -1,0 +1,10 @@
+{
+  "studyId" : "STU-090625",
+  "patientRef" : "P-2093",
+  "modality" : "MR",
+  "studyDate" : "2008-07-18",
+  "sliceCount" : 453,
+  "pixelSpacingMm" : 0.92,
+  "operatorId" : "OP-807",
+  "checksum" : "0b22b09z"
+}
