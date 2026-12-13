@@ -38,6 +38,10 @@ final class StudyDateRule implements ValidationRule {
         if (date.isBefore(EARLIEST)) {
             return Optional.of(violation("studyDate must not be before " + EARLIEST + ", got " + value));
         }
+        LocalDate today = LocalDate.now(clock);
+        if (date.isAfter(today)) {
+            return Optional.of(violation("studyDate must not be in the future (today is " + today + "), got " + value));
+        }
         return Optional.empty();
     }
 
