@@ -87,7 +87,8 @@ public final class Main {
             out.println("JSON report: " + reportPath);
             return report.exitCode();
         } catch (NoSuchFileException e) {
-            return usageError("input not found: " + e.getMessage());
+            err.println("error: input not found: " + e.getMessage());
+            return EXIT_USAGE;
         } catch (IOException e) {
             err.println("error: " + e.getMessage());
             return EXIT_USAGE;
