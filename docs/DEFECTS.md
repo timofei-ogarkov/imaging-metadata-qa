@@ -19,7 +19,7 @@ not catch them; the manual CLI runs in [MANUAL_TESTS.md](MANUAL_TESTS.md) did.
 | Requirement | REQ-04 (studyDate not later than today) |
 | Severity | Major: a record that breaks a requirement is reported as PASS |
 | Found by | MT-01, manual CLI run on `samples/` |
-| Status | Open |
+| Status | Fixed in commit `4fb22bc`, verified by manual run 2 |
 
 **Steps to reproduce**
 
@@ -42,6 +42,16 @@ Summary: total=9 passed=2 failed=7
 **Why the functional tests missed it:** they covered the lower date bound
 (1999-12-31 / 2000-01-01) but had no test for the upper bound.
 
+**Root cause:** `StudyDateRule` checked `date.isBefore(2000-01-01)` and nothing
+else. The "not in the future" half of REQ-04 was never implemented.
+
+**Fix:** compare the date with today from an injected `Clock`
+(`LocalDate.now(clock)`), so tests can fix "today" and stay stable on any day.
+
+**Regression tests:** `src/test/java/imq/regression/Def01FutureStudyDateTest.java`
+(tomorrow is rejected, the original 2099 date is rejected, today and yesterday
+are still accepted) and the acceptance scenario tagged `@REQ-04`.
+
 ---
 
 ## DEF-02: pixelSpacingMm is compared as text, so normal values like 2.5 fail
@@ -51,7 +61,7 @@ Summary: total=9 passed=2 failed=7
 | Requirement | REQ-06 (pixelSpacingMm from 0.1 to 10.0, compared as a number) |
 | Severity | Major: valid records are reported as FAIL |
 | Found by | MT-05, manual CLI run with a typical value of 2.5 mm |
-| Status | Open |
+| Status | Fixed in commit `ab785c9`, verified by manual run 2 |
 
 **Steps to reproduce**
 
@@ -72,3 +82,21 @@ Summary: total=1 passed=0 failed=1
 **Why the functional tests missed it:** they only tried the boundaries 0.09,
 0.1, 10.0 and 10.01. Text comparison happens to give the right answer for all
 four, so the tests passed. Any value from 2 to 9.99 shows the bug.
+
+**Root cause:** the reader stored `pixelSpacingMm` as a `String`
+(`JsonNode.asText()`), and `PixelSpacingRule` compared it with `"0.1"` and
+`"10.0"` using `String.compareTo`. Text is compared character by character, so
+`"2.5"` comes after `"10.0"` (because `'2'` > `'1'`) and was treated as too big.
+
+**Fix:** the model field is now a `BigDecimal`. The reader takes the exact
+decimal from JSON (`USE_BIG_DECIMAL_FOR_FLOATS`) and the rule compares numbers
+with `BigDecimal.compareTo`, so `10.0` and `10.00` are equal and `0.1` is exact.
+
+**Regression tests:** `src/test/java/imq/regression/Def02PixelSpacingNumericTest.java`
+(2.5, 5, 9.99 and 1.25 are accepted; 10.00 is accepted; 12 is still rejected;
+the original reproduction file passes through the CLI) and the acceptance
+scenario tagged `@REQ-06`.
+
+**Lesson:** boundary values alone are not enough when the comparison itself
+can be wrong. Add values from the middle of the range, especially ones whose
+text and numeric order differ.
