@@ -1,12 +1,14 @@
 package imq.io;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import imq.model.StudyMetadata;
 import imq.validator.Violation;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
@@ -25,7 +27,9 @@ public final class MetadataReader {
     private static final List<String> TEXT_FIELDS =
             List.of("studyId", "patientRef", "modality", "studyDate", "operatorId", "checksum");
 
-    private final ObjectMapper mapper = new ObjectMapper();
+    /** Reads decimals exactly (no binary floating point), so 0.1 stays 0.1. */
+    private final ObjectMapper mapper = new ObjectMapper()
+            .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS);
 
     /**
      * Reads every record under {@code input}.
@@ -106,11 +110,11 @@ public final class MetadataReader {
             }
         }
 
-        String pixelSpacing = null;
+        BigDecimal pixelSpacing = null;
         JsonNode spacing = node.get("pixelSpacingMm");
         if (checkPresent("pixelSpacingMm", spacing, problems)) {
             if (spacing.isNumber()) {
-                pixelSpacing = spacing.asText();
+                pixelSpacing = spacing.decimalValue();
             } else {
                 problems.add(wrongType("pixelSpacingMm", "a number", spacing));
             }

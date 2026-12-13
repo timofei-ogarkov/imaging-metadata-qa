@@ -1,5 +1,7 @@
 package imq.model;
 
+import java.math.BigDecimal;
+
 /**
  * One synthetic study metadata record, as read from JSON.
  *
@@ -13,7 +15,7 @@ public record StudyMetadata(
         String modality,
         String studyDate,
         Integer sliceCount,
-        String pixelSpacingMm,
+        BigDecimal pixelSpacingMm,
         String operatorId,
         String checksum) {
 }
