@@ -125,13 +125,6 @@ that found both defects) are in [docs/MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
   pass on one machine and fail on another across a date line.
 - Folder input is not recursive.
 
-## AI-assisted workflow
-
-Built with AI assistance (Claude). The requirements, test design, defect
-reports and every test were reviewed by hand; the two defects were seeded on
-purpose to practise the find → report → fix → regression-test cycle, as
-described in [docs/DEFECTS.md](docs/DEFECTS.md).
-
 ## License
 
 [MIT](LICENSE)
